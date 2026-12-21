@@ -1,9 +1,27 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Event Registration</title></head><body>
-<h1>College Techfest Registration</h1><p>Register for RUVERSE Techfest events.</p>
-<form><label>Name <input type="text" required></label><br><br>
-<label>Email <input type="email" required></label><br><br>
-<label>Phone <input type="tel" required></label><br><br>
-<label>Date of Birth <input type="date" required></label><br><br>
-<label>Category <select required><option>Technical</option><option>Cultural</option><option>Sports</option></select></label><br><br>
-<label><input type="checkbox" required> I accept terms and conditions</label><br><br>
-<button type="submit">Submit</button> <button type="reset">Reset</button></form></body></html>
+<!DOCTYPE html>
+<!-- Practical 2: Online Event Registration Page using HTML5 form elements and validation. -->
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>RUVERSE Techfest - Event Registration</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eef4ff;color:#172554;line-height:1.65}.wrap{max-width:1080px;margin:auto;padding:28px 20px 48px}header{background:linear-gradient(135deg,#0f2a5c,#147cbd);color:#fff;padding:44px 28px;border-radius:20px;box-shadow:0 12px 30px #0002}h1{margin:0 0 10px;font-size:clamp(30px,5vw,50px);line-height:1.15}h2{color:#0b5f94;margin-top:34px}h3{color:#123c7a}.card{background:#fff;border:1px solid #c7ddf5;border-radius:16px;padding:24px;margin:20px 0;box-shadow:0 6px 18px #0f2a5c14}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.badge{display:inline-block;background:#f7941e;color:#111;padding:5px 12px;border-radius:999px;font-weight:bold}footer{text-align:center;color:#475569;padding:24px}table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid #bfd7f2;padding:12px;text-align:left}th{background:#147cbd;color:#fff}a{color:#0b5f94;font-weight:bold}label{display:block;font-weight:bold;margin:16px 0 6px}input,select,textarea{width:100%;padding:12px;border:1.5px solid #93b8dd;border-radius:10px;font-size:16px}input:focus,select:focus,textarea:focus{outline:3px solid #f7941e55;border-color:#147cbd}.inline{display:flex;gap:18px;flex-wrap:wrap}.inline label{font-weight:normal}.inline input,.check input{width:auto}button{border:0;padding:13px 26px;border-radius:999px;font-size:16px;font-weight:bold;cursor:pointer}.submit{background:#147cbd;color:#fff}.reset{background:#e2e8f0}#msg{font-weight:bold;color:#15803d}</style></head>
+<body><main class="wrap"><header><span class="badge">Unit 2 | HTML5 Web Page Development</span><h1>RUVERSE Techfest Registration</h1><p>Register online for technical, cultural and sports events at Rungta International Skills University, Bhilai.</p></header>
+<section class="card"><h2>About the Event</h2><p>RUVERSE Techfest brings students together for coding competitions, hackathons, quizzes, robotics, cultural performances and sports. Fill this form carefully. Fields marked with * are compulsory and use HTML5 required validation.</p>
+<div class="grid"><div class="card"><h3>Technical Events</h3><p>Hackathon, coding, debugging and project expo.</p></div><div class="card"><h3>Cultural Events</h3><p>Dance, singing, fashion walk and rangoli.</p></div><div class="card"><h3>Sports Events</h3><p>Cricket, football, chess and athletics.</p></div></div></section>
+<form class="card" id="regForm"><h2>Participant Registration Form</h2>
+<label for="name">Participant Name *</label><input id="name" name="name" type="text" placeholder="Enter full name" required minlength="3">
+<label for="email">Email Address *</label><input id="email" name="email" type="email" placeholder="name@example.com" required>
+<label for="phone">Phone Number *</label><input id="phone" name="phone" type="tel" placeholder="10 digit mobile number" pattern="[0-9]{10}" required>
+<label for="dob">Date of Birth *</label><input id="dob" name="dob" type="date" required>
+<label for="college">College Name</label><input id="college" type="text" value="Rungta International Skills University, Bhilai">
+<label for="course">Course and Semester</label><input id="course" type="text" placeholder="B.Tech CSE (AI & ML), 1st Semester">
+<h3>Event Category *</h3><div class="inline">
+<label><input type="radio" name="category" value="Technical" required> Technical</label>
+<label><input type="radio" name="category" value="Cultural"> Cultural</label>
+<label><input type="radio" name="category" value="Sports"> Sports</label></div>
+<label for="event">Select Event *</label><select id="event" required><option value="">-- Select an event --</option><option>Hackathon</option><option>Coding Competition</option><option>Quiz</option><option>Dance</option><option>Singing</option><option>Cricket</option><option>Chess</option></select>
+<label for="team">Team Size</label><input id="team" type="number" min="1" max="6" value="1">
+<label for="note">Message for Organizers</label><textarea id="note" rows="4" placeholder="Any special requirement"></textarea>
+<p class="check"><label><input type="checkbox" required> I accept the event terms and conditions. *</label></p>
+<button class="submit" type="submit">Submit Registration</button> <button class="reset" type="reset">Reset Form</button>
+<p id="msg" aria-live="polite"></p></form>
+<footer>Prepared by Dikesh Sahu | Web Development Practical 2</footer></main>
+<script>document.getElementById('regForm').addEventListener('submit',function(e){e.preventDefault();document.getElementById('msg').textContent='Registration submitted successfully for '+document.getElementById('name').value+' in '+document.getElementById('event').value+'.';});</script>
+</body></html>

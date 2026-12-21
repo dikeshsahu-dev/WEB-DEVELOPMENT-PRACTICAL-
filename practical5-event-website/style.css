@@ -1,1 +1,10 @@
-body{font-family:Arial;background:#0f172a;color:white;text-align:center;padding:40px} h1{color:#38bdf8}
+/* Practical 5: College Event Website stylesheet */
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eef4ff;color:#172554;line-height:1.65}
+header{background:linear-gradient(135deg,#071a3d,#147cbd);color:white;text-align:center;padding:56px 20px}
+header img{width:min(720px,92%);border-radius:18px;margin-top:24px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+h1{font-size:clamp(34px,6vw,60px);margin:10px 0}nav{background:#0b2f57;text-align:center;padding:14px}nav a{color:white;text-decoration:none;font-weight:bold;margin:0 15px}nav a:hover{color:#f7941e}
+main{max-width:1100px;margin:auto;padding:30px 20px 50px}.card{background:white;border:1px solid #c7ddf5;border-radius:18px;padding:26px;margin:22px 0;box-shadow:0 8px 22px rgba(15,42,92,.10)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}.badge{background:#f7941e;color:#111;font-weight:bold;padding:6px 14px;border-radius:999px}
+table{width:100%;border-collapse:collapse}th,td{border:1px solid #bfd7f2;padding:12px;text-align:left}th{background:#147cbd;color:white}
+.btn{display:inline-block;background:#f7941e;color:#111;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold}footer{background:#071a3d;color:white;text-align:center;padding:26px}
+@media(max-width:600px){nav a{display:block;margin:10px}main{padding:20px 14px}}
