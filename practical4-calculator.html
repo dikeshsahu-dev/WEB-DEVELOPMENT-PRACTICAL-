@@ -1,0 +1,14 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Calculator</title></head><body>
+<h1>Simple Calculator</h1><input id="a" type="number" placeholder="First number"> <input id="b" type="number" placeholder="Second number"><br><br>
+<button id="add">Add</button><button id="sub">Subtract</button><button id="mul">Multiply</button><button id="div">Divide</button>
+<h2 id="result"></h2><script>
+const a=document.getElementById('a'),b=document.getElementById('b'),r=document.getElementById('result');
+function add(){r.textContent='Result: '+(+a.value + +b.value)}
+function sub(){r.textContent='Result: '+(a.value-b.value)}
+function mul(){r.textContent='Result: '+(a.value*b.value)}
+function div(){r.textContent=b.value==0?'Cannot divide by zero':'Result: '+(a.value/b.value)}
+document.getElementById('add').addEventListener('click',add);
+document.getElementById('sub').addEventListener('click',sub);
+document.getElementById('mul').addEventListener('click',mul);
+document.getElementById('div').addEventListener('click',div);
+</script></body></html>
