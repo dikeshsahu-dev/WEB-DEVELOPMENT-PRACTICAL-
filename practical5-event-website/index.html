@@ -1,22 +1,77 @@
 <!DOCTYPE html>
-<!-- Practical 5: College Event Website for GitHub Pages deployment. Folder structure: index.html, style.css and images/event-banner.svg -->
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>RUVERSE Techfest - College Event Website</title><link rel="stylesheet" href="style.css"></head>
-<body><header><span class="badge">Unit 5 | Web Hosting and Deployment</span><h1>RUVERSE Techfest 2026</h1><p>Innovate, Compete and Celebrate at the annual college technology festival.</p><img src="images/event-banner.svg" alt="RUVERSE Techfest event banner"></header>
-<nav><a href="#about">About</a><a href="#details">Event Details</a><a href="#schedule">Schedule</a><a href="#events">Events</a><a href="#contact">Contact</a></nav>
-<main>
-<section class="card" id="about"><h2>About the Event</h2><p>RUVERSE Techfest is a celebration of technology, creativity and teamwork. Students participate in hackathons, coding challenges, quizzes, project exhibitions, cultural performances and sports. The event helps students apply classroom learning, present innovative ideas and build confidence.</p><a class="btn" href="#contact">Register Your Interest</a></section>
-<section class="card" id="details"><h2>Event Details</h2><div class="grid">
-<div><h3>Event Name</h3><p>RUVERSE Techfest 2026</p></div><div><h3>Date</h3><p>25 October 2026</p></div>
-<div><h3>Venue</h3><p>Rungta International Skills University, Bhilai, Chhattisgarh</p></div><div><h3>Entry</h3><p>Open for college students with valid ID card</p></div></div></section>
-<section class="card" id="schedule"><h2>Event Schedule</h2><table><tr><th>Time</th><th>Activity</th><th>Venue</th></tr>
-<tr><td>9:00 AM</td><td>Inauguration Ceremony</td><td>Main Auditorium</td></tr><tr><td>10:00 AM</td><td>Hackathon and Coding Competition</td><td>Computer Labs</td></tr>
-<tr><td>12:30 PM</td><td>Project Exhibition</td><td>Central Block</td></tr><tr><td>2:00 PM</td><td>Quiz and Cultural Events</td><td>Main Stage</td></tr>
-<tr><td>4:30 PM</td><td>Prize Distribution</td><td>Main Auditorium</td></tr></table></section>
-<section class="card" id="events"><h2>Major Events</h2><div class="grid">
-<div><h3>Hackathon</h3><p>Build a working solution for a real-world problem in a team.</p></div>
-<div><h3>Project Expo</h3><p>Present innovative student projects before judges and visitors.</p></div>
-<div><h3>Quiz Carnival</h3><p>Test knowledge, speed and teamwork in exciting rounds.</p></div>
-<div><h3>Cultural Night</h3><p>Music, dance and performances by talented students.</p></div></div></section>
-<section class="card" id="contact"><h2>Contact Details</h2><p><strong>Student Coordinator:</strong> Dikesh Sahu<br><strong>Email:</strong> <a href="mailto:dikesh.sahu@rungta.org">dikesh.sahu@rungta.org</a><br><strong>Venue:</strong> Rungta International Skills University, Bhilai, Chhattisgarh</p>
-<p>This website is published using <strong>GitHub Pages</strong>. HTML, CSS and image files are arranged in an organized folder structure.</p></section>
-</main><footer>Prepared by Dikesh Sahu | Web Development Practical 5</footer></body></html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RUVERSE Techfest | College Event Website</title>
+<meta name="description" content="RUVERSE, the annual techfest of Rungta University, Bhilai. Event details, schedule and contact information.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="#top">RUVERSE</a>
+<nav aria-label="Event website">
+<a href="#about">About</a><a href="#events">Events</a><a href="#schedule">Schedule</a><a href="#contact">Contact</a><a class="nav-cta" href="../practical2-event-registration.html">Register</a>
+</nav>
+</header>
+<main id="top">
+<section class="hero">
+<div class="hero-copy">
+<p class="kicker">Rungta University · Bhilai</p>
+<h1>Build.<br>Compete.<br><em>Celebrate.</em></h1>
+<p class="lede">RUVERSE is the annual techfest where coders, creators, gamers and performers from across the campus meet on one stage.</p>
+<div class="hero-actions"><a class="button" href="../practical2-event-registration.html">Register now</a><a class="button ghost" href="#schedule">View schedule</a></div>
+</div>
+<figure class="poster">
+<img src="images/event-banner.svg" alt="RUVERSE techfest poster artwork with bold lettering and geometric shapes">
+<figcaption>Official event artwork</figcaption>
+</figure>
+</section>
+<section class="facts" aria-label="Event facts">
+<div><span>Event</span><strong>RUVERSE Techfest</strong></div>
+<div><span>Date</span><strong>Annual edition</strong></div>
+<div><span>Venue</span><strong>Rungta University, Bhilai</strong></div>
+<div><span>Open to</span><strong>Registered students</strong></div>
+</section>
+<section class="section split" id="about">
+<div><p class="kicker">About the fest</p><h2>One campus.<br>Every kind of talent.</h2></div>
+<div class="copy">
+<p>RUVERSE brings together the technical, cultural and sporting life of the university. Teams debug code against the clock in the morning, race robots in the afternoon and fill the main stage by evening.</p>
+<p>The fest is organised by students, judged by faculty and industry mentors, and built around a simple idea: the best learning happens when you make something real and show it to the world.</p>
+</div>
+</section>
+<section class="section" id="events">
+<p class="kicker">Major events</p><h2>Choose your arena</h2>
+<div class="event-grid">
+<article><span>01 · Technical</span><h3>Hackathon &amp; Code Sprint</h3><p>Build a working product with your team, or solve problems against the clock.</p></article>
+<article><span>02 · Technical</span><h3>Robotics Challenge</h3><p>Design, wire and race machines through obstacle and line-following tracks.</p></article>
+<article><span>03 · Cultural</span><h3>Stage Performances</h3><p>Group dance, battle of bands and the fashion walk on the main stage.</p></article>
+<article><span>04 · Sports</span><h3>Futsal &amp; Chess</h3><p>Fast feet on the court and sharp minds on the board, all day long.</p></article>
+</div>
+</section>
+<section class="section" id="schedule">
+<p class="kicker">Schedule</p><h2>How the day runs</h2>
+<div class="table-wrap"><table>
+<caption>Indicative fest-day schedule</caption>
+<thead><tr><th scope="col">Time</th><th scope="col">Event</th><th scope="col">Venue</th></tr></thead>
+<tbody>
+<tr><td>09:00 AM</td><td>Registration and inauguration</td><td>Main auditorium</td></tr>
+<tr><td>10:00 AM</td><td>Hackathon and Code Sprint begin</td><td>Computer labs</td></tr>
+<tr><td>12:30 PM</td><td>Robotics Challenge</td><td>Central courtyard</td></tr>
+<tr><td>03:00 PM</td><td>Futsal and Chess finals</td><td>Sports complex</td></tr>
+<tr><td>05:30 PM</td><td>Cultural performances</td><td>Main stage</td></tr>
+<tr><td>07:30 PM</td><td>Prize distribution and closing</td><td>Main stage</td></tr>
+</tbody></table></div>
+</section>
+<section class="contact" id="contact">
+<div><p class="kicker light">Contact</p><h2>Questions about RUVERSE?</h2><p>Reach the organising team through the university office or the student event desk on campus.</p></div>
+<address>
+<strong>RUVERSE Organising Team</strong><br>
+Rungta University, Bhilai, Chhattisgarh<br>
+Student event desk, main block<br>
+<a href="../practical2-event-registration.html">Open the registration page</a>
+</address>
+</section>
+</main>
+<footer><span>Practical 5 · Published with GitHub Pages</span><a href="../index.html">All practicals</a><span>Dikesh Sahu</span></footer>
+</body>
+</html>

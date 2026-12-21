@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#071a3d"/><stop offset="1" stop-color="#147cbd"/></linearGradient></defs><rect width="1200" height="420" fill="url(#g)"/><circle cx="1050" cy="80" r="130" fill="#f7941e" opacity=".35"/><circle cx="120" cy="360" r="150" fill="#38bdf8" opacity=".25"/><text x="600" y="180" text-anchor="middle" font-family="Arial" font-size="72" font-weight="bold" fill="white">RUVERSE TECHFEST</text><text x="600" y="250" text-anchor="middle" font-family="Arial" font-size="34" fill="#dbeafe">Innovate - Compete - Celebrate</text><text x="600" y="320" text-anchor="middle" font-family="Arial" font-size="28" fill="#f7941e">Rungta International Skills University, Bhilai</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="RUVERSE techfest poster">
+  <rect width="800" height="1000" fill="#141a17"/>
+  <rect x="48" y="48" width="704" height="904" fill="none" stroke="#cfe36a" stroke-width="3"/>
+  <circle cx="640" cy="220" r="120" fill="#17624a"/>
+  <circle cx="640" cy="220" r="72" fill="#cfe36a"/>
+  <path d="M48 760 L300 520 L430 660 L560 500 L752 700 L752 952 L48 952 Z" fill="#17624a"/>
+  <path d="M48 830 L260 640 L420 780 L580 610 L752 780 L752 952 L48 952 Z" fill="#0f2d23"/>
+  <text x="84" y="150" font-family="Arial, sans-serif" font-size="30" letter-spacing="8" fill="#cfe36a">RUNGTA UNIVERSITY</text>
+  <text x="80" y="330" font-family="Georgia, serif" font-size="118" fill="#ffffff">RU</text>
+  <text x="80" y="448" font-family="Georgia, serif" font-size="118" fill="#ffffff">VERSE</text>
+  <text x="84" y="520" font-family="Arial, sans-serif" font-size="34" letter-spacing="6" fill="#ffffff">ANNUAL TECHFEST</text>
+  <text x="84" y="900" font-family="Arial, sans-serif" font-size="28" letter-spacing="4" fill="#ffffff">BUILD · COMPETE · CELEBRATE</text>
+</svg>

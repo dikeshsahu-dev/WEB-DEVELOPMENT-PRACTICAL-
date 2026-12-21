@@ -1,14 +1,50 @@
 <!DOCTYPE html>
-<!-- Practical 3: Responsive College Course Page using external CSS, Grid, hover pseudo-class and media queries. -->
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>College Courses - Rungta International Skills University</title><link rel="stylesheet" href="practical3-style.css"></head>
-<body><header><h1>Our College Courses</h1><p>Rungta International Skills University, Bhilai</p></header>
-<nav><a href="#">Home</a><a href="#courses">Courses</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-<main><section class="intro" id="about"><h2>Choose Your Career Path</h2><p>Our programs combine strong theory, practical laboratory work, projects, internships and skill development. Each course section below uses external CSS with colours, fonts, background, borders, margins, padding and fixed responsive widths through CSS Grid.</p></section>
-<div class="courses" id="courses"><section class="course"><span class="tag">4 Years</span><h2>B.Tech CSE (AI & ML)</h2><p>Artificial Intelligence, Machine Learning, Python, data science and intelligent systems.</p><p><strong>Highlights:</strong> Practical labs, projects, seminars and industry-oriented learning.</p><a href="#">Know More</a></section>
-<section class="course"><span class="tag">4 Years</span><h2>B.Tech Computer Science</h2><p>Programming, data structures, databases, operating systems and software engineering.</p><p><strong>Highlights:</strong> Practical labs, projects, seminars and industry-oriented learning.</p><a href="#">Know More</a></section>
-<section class="course"><span class="tag">4 Years</span><h2>B.Tech Information Technology</h2><p>Web development, networks, cloud computing and cyber security fundamentals.</p><p><strong>Highlights:</strong> Practical labs, projects, seminars and industry-oriented learning.</p><a href="#">Know More</a></section>
-<section class="course"><span class="tag">3 Years</span><h2>BCA</h2><p>Computer applications, programming, web design and database management.</p><p><strong>Highlights:</strong> Practical labs, projects, seminars and industry-oriented learning.</p><a href="#">Know More</a></section>
-<section class="course"><span class="tag">2 Years</span><h2>MCA</h2><p>Advanced computing, software development, AI applications and project work.</p><p><strong>Highlights:</strong> Practical labs, projects, seminars and industry-oriented learning.</p><a href="#">Know More</a></section>
-<section class="course"><span class="tag">4 Years</span><h2>B.Tech Electronics</h2><p>Circuits, embedded systems, communication and IoT applications.</p><p><strong>Highlights:</strong> Practical labs, projects, seminars and industry-oriented learning.</p><a href="#">Know More</a></section></div>
-<section class="intro" id="contact"><h2>Admission Enquiry</h2><p>Visit the university campus at Bhilai, Chhattisgarh, or contact the admission office for course fees, eligibility and scholarship information.</p></section></main>
-<footer>Prepared by Dikesh Sahu | Web Development Practical 3</footer></body></html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Courses | Practical 3</title>
+<link rel="stylesheet" href="practical3-style.css">
+</head>
+<body>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="index.html">RUNGTA<span>University</span></a>
+<nav aria-label="Course page">
+<a href="#courses">Courses</a><a href="#why">Why Rungta</a><a href="#admission">Admission</a><a href="index.html">All practicals</a>
+</nav>
+</div>
+</header>
+<main>
+<section class="hero wrap">
+<p class="kicker">School of Computer Science and Engineering</p>
+<h1>Learn to build<br>the future.</h1>
+<p class="lede">Industry-linked programmes in computing, artificial intelligence and software engineering, taught through projects, laboratories and real problem solving.</p>
+<div class="hero-meta"><span>Bhilai, Chhattisgarh</span><span>IBM collaboration programmes</span><span>Project-based learning</span></div>
+</section>
+<section class="wrap" id="courses">
+<div class="section-head"><h2>Programmes</h2><p>Six pathways. One direction: forward.</p></div>
+<div class="course-grid">
+<article class="course featured"><span class="code">CSE · AI &amp; ML</span><h3>B.Tech Computer Science<br>(AI &amp; Machine Learning)</h3><p>Machine learning, data science, intelligent systems and modern software development, with an IBM-collaboration curriculum.</p><ul><li>Python and ML foundations</li><li>Data structures and algorithms</li><li>AI project studio</li></ul><a href="#admission">Explore programme →</a></article>
+<article class="course"><span class="code">CSE</span><h3>B.Tech Computer Science Engineering</h3><p>Programming, operating systems, databases, networks and software engineering from first principles.</p><ul><li>Core computing</li><li>Web and app development</li><li>Placement preparation</li></ul><a href="#admission">Explore programme →</a></article>
+<article class="course"><span class="code">CSE · DS</span><h3>B.Tech Data Science</h3><p>Statistics, visualisation and big-data tools for turning raw information into decisions.</p><ul><li>Statistics and probability</li><li>Data visualisation</li><li>Business analytics</li></ul><a href="#admission">Explore programme →</a></article>
+<article class="course"><span class="code">BCA</span><h3>Bachelor of Computer Applications</h3><p>A practical route into software, web development, databases and IT services.</p><ul><li>Programming fundamentals</li><li>Database management</li><li>Industry projects</li></ul><a href="#admission">Explore programme →</a></article>
+<article class="course"><span class="code">MCA</span><h3>Master of Computer Applications</h3><p>Advanced computing, cloud platforms and application architecture for graduates.</p><ul><li>Advanced algorithms</li><li>Cloud computing</li><li>Research project</li></ul><a href="#admission">Explore programme →</a></article>
+<article class="course"><span class="code">M.Tech</span><h3>M.Tech Computer Science</h3><p>Research-led study in algorithms, intelligent systems and emerging computing areas.</p><ul><li>Research methodology</li><li>Specialisation electives</li><li>Thesis work</li></ul><a href="#admission">Explore programme →</a></article>
+</div>
+</section>
+<section class="why" id="why"><div class="wrap why-grid">
+<div><p class="kicker light">Why Rungta</p><h2>Classrooms connected to industry.</h2></div>
+<div class="reasons">
+<p><strong>Learn by building.</strong> Laboratories, hackathons and project work run alongside theory from the first year.</p>
+<p><strong>Grow beyond the syllabus.</strong> Clubs, techfests and student communities build leadership and confidence.</p>
+<p><strong>Prepare for placement.</strong> Aptitude, communication and interview training are built into the student journey.</p>
+</div></div></section>
+<section class="wrap admission" id="admission">
+<h2>Start your application</h2>
+<p>Choose a programme, check eligibility with the admission cell, and keep your academic documents ready.</p>
+<a class="button" href="practical2-event-registration.html">Visit campus event registration</a>
+</section>
+</main>
+<footer><div class="wrap footer-row"><span>Practical 3 · External CSS, Grid, hover and media queries</span><span>Dikesh Sahu</span></div></footer>
+</body>
+</html>

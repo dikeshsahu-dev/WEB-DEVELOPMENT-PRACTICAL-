@@ -1,19 +1,89 @@
 <!DOCTYPE html>
-<!-- Practical 1: Travel Information Webpage. Purpose: to present tourist information about Chitrakote Falls using basic HTML structure, headings, paragraphs, lists and text formatting tags. -->
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chitrakote Falls - Travel Information</title><style>*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eef4ff;color:#172554;line-height:1.65}.wrap{max-width:1080px;margin:auto;padding:28px 20px 48px}header{background:linear-gradient(135deg,#0f2a5c,#147cbd);color:#fff;padding:44px 28px;border-radius:20px;box-shadow:0 12px 30px #0002}h1{margin:0 0 10px;font-size:clamp(30px,5vw,50px);line-height:1.15}h2{color:#0b5f94;margin-top:34px}h3{color:#123c7a}.card{background:#fff;border:1px solid #c7ddf5;border-radius:16px;padding:24px;margin:20px 0;box-shadow:0 6px 18px #0f2a5c14}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.badge{display:inline-block;background:#f7941e;color:#111;padding:5px 12px;border-radius:999px;font-weight:bold}footer{text-align:center;color:#475569;padding:24px}table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid #bfd7f2;padding:12px;text-align:left}th{background:#147cbd;color:#fff}a{color:#0b5f94;font-weight:bold}</style></head><body><main class="wrap">
-<header><span class="badge">Unit 1 | HTML Fundamentals</span><h1>Chitrakote Falls, Chhattisgarh</h1><p>The majestic waterfall of the Indravati River, Bastar</p></header>
-<section class="card"><h2>About the Place</h2>
-<p><strong>Chitrakote Falls</strong> is one of the most famous tourist places in <em>Chhattisgarh</em>. Located in the Bastar region near Jagdalpur, the waterfall is formed by the <mark>Indravati River</mark> and is widely known for its broad, horseshoe-shaped fall. During the monsoon season, the water flows with great force and creates a spectacular view surrounded by green forests.</p>
-<p>The place is often called the <u>Niagara Falls of India</u> because of its impressive width and natural beauty. Visitors can enjoy the viewpoint, photography, local food and the peaceful atmosphere of Bastar.<br><small>Tip: Visit early in the morning for clear views and fewer crowds.</small></p></section>
+<!-- Purpose: Practical 1, Unit 1 HTML Fundamentals. A travel information webpage about Chitrakote Falls demonstrating HTML5 structure, heading levels, paragraphs, lists, line break, horizontal rule, text formatting tags and a table. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chitrakote Falls | Travel Information</title>
+<style>
+:root{--ink:#10231d;--green:#145c46;--river:#2e7d9b;--paper:#f5f7f5;--line:#c7d5cc;--red:#c8432b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,serif}
+a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.masthead{background:var(--ink);color:#fff;padding:18px 24px;display:flex;justify-content:space-between;font-family:Arial,sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.masthead a{color:#fff}
+.hero{max-width:1120px;margin:auto;padding:64px 24px 0;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:end}
+.kicker{font-family:Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--green);font-weight:700;font-size:12px}
+h1{font-size:clamp(52px,9vw,112px);line-height:.92;margin:16px 0;font-weight:500}
+h1 em{color:var(--river)}
+.standfirst{font-size:21px;line-height:1.6}
+.falls{height:420px;background:linear-gradient(180deg,transparent 62%,rgba(238,246,244,.92) 88%,#eef6f4),linear-gradient(180deg,#20362d 0 13%,#3d5a4c 13% 17%,transparent 17%),repeating-linear-gradient(93deg,rgba(255,255,255,.95) 0 18px,rgba(185,216,221,.9) 18px 30px,rgba(111,168,184,.85) 30px 38px,rgba(238,246,244,.95) 38px 58px);border:2px solid var(--ink);position:relative;overflow:hidden}
+.falls:after{content:"INDRAVATI RIVER · BASTAR";position:absolute;left:16px;bottom:14px;background:var(--ink);color:#fff;padding:8px 12px;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.16em}
+main{max-width:1120px;margin:auto;padding:24px}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:48px;font-size:18px;line-height:1.75}
+.columns p:first-child::first-letter{font-size:64px;float:left;line-height:.85;padding:6px 10px 0 0;color:var(--green)}
+hr{border:0;border-top:2px solid var(--ink);margin:48px 0}
+h2{font-size:clamp(32px,5vw,52px);font-weight:500;margin:0 0 20px}
+h3{font-family:Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:var(--green)}
+.places{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--ink);list-style:none;padding:0;margin:0}
+.places li{padding:28px;background:#fff;border-right:1px solid var(--line);line-height:1.6}
+.places li:last-child{border-right:0}
+.places strong{display:block;font-size:25px;margin-bottom:10px}
+.places span{font-family:Arial,sans-serif;font-size:12px;letter-spacing:.16em;color:var(--red);font-weight:700}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px}
+table{width:100%;border-collapse:collapse;background:#fff;font-family:Arial,sans-serif}
+caption{text-align:left;font-family:Georgia,serif;font-size:24px;padding-bottom:14px}
+th,td{border-bottom:1px solid var(--line);padding:15px;text-align:left}
+th{background:var(--green);color:#fff}
+ol{line-height:2;font-size:17px}
+.note{background:var(--ink);color:#fff;padding:28px;line-height:1.7}
+mark{background:#cfe5d8;padding:0 4px}
+footer{max-width:1120px;margin:auto;padding:0 24px 44px;font-family:Arial,sans-serif;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:820px){.hero,.columns,.grid{grid-template-columns:1fr}.falls{height:300px}.places{grid-template-columns:1fr}.places li{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div class="masthead"><span>Chhattisgarh Travel Notes</span><a href="index.html">All practicals</a></div>
+<header class="hero">
+<div><p class="kicker">Bastar · Chhattisgarh</p><h1>Chitrakote <em>Falls</em></h1>
+<p class="standfirst">A wide curtain of water on the Indravati River, often called the <strong>Niagara of India</strong> for its horseshoe shape.</p></div>
+<div class="falls" role="img" aria-label="Stylised illustration of the wide waterfall at Chitrakote"></div>
+</header>
+<main>
+<section class="columns" aria-label="About Chitrakote Falls">
+<p>Chitrakote Falls lies near Jagdalpur in the Bastar district of Chhattisgarh, where the Indravati River drops over a broad cliff into a deep gorge. During and just after the monsoon, the river spreads across the full width of the rock face and the falls become a <em>thundering white curtain</em>, visible long before a visitor reaches the viewpoint. In quieter months the water separates into distinct streams, and the layered rock behind it becomes easier to see.</p>
+<p>The place is more than a single viewpoint. Paths lead towards the base of the falls, boats operate when conditions allow, and the surrounding forest keeps the air cool even on a warm afternoon. The best visit is <mark>early in the morning</mark>, when the light is soft, the crowd is thin and mist rises from the gorge. Visitors should carry water, wear firm footwear and <u>stay behind the safety railings</u> near the edge.</p>
+</section>
 <hr>
-<section class="card"><h2>Three Places to Visit</h2><ul>
-<li><strong>Chitrakote Falls View Point</strong> - the main waterfall and photography point.</li>
-<li><strong>Tirathgarh Falls</strong> - a beautiful stepped waterfall inside Kanger Valley.</li>
-<li><strong>Kanger Valley National Park</strong> - forests, caves, wildlife and nature trails.</li></ul>
-<h3>More Attractions Nearby</h3><ol><li>Danteshwari Temple, Dantewada</li><li>Dalpat Sagar Lake, Jagdalpur</li><li>Kotumsar Cave</li></ol></section>
-<section class="card"><h2>Travel Information</h2><table><tr><th>Detail</th><th>Information</th></tr>
-<tr><td>Location</td><td>Bastar district, Chhattisgarh</td></tr><tr><td>Nearest City</td><td>Jagdalpur</td></tr>
-<tr><td>Best Season</td><td>July to October, and pleasant winter months</td></tr><tr><td>Known For</td><td>Waterfall, nature, photography and tribal culture</td></tr></table>
-<h3>Things to Carry</h3><p>Water bottle, comfortable shoes, raincoat in monsoon, camera and a small first-aid kit. <del>Plastic litter</del> <ins>Reusable bottles</ins> should be preferred to keep the place clean. Water is H<sub>2</sub>O, and the fall looks most powerful after good rainfall.</p></section>
-<footer>Prepared by Dikesh Sahu | Web Development Practical 1</footer></main></body></html>
+<section>
+<h3>Three places to visit</h3><h2>Around the falls</h2>
+<ul class="places">
+<li><span>01</span><strong>The main viewpoint</strong>The classic first view of the full horseshoe curve, best photographed in morning light.</li>
+<li><span>02</span><strong>The river bank</strong>A closer look at the Indravati below the gorge, subject to season and local safety guidance.</li>
+<li><span>03</span><strong>Tirathgarh Falls</strong>A stepped waterfall inside Kanger Valley, often combined with Chitrakote in one Bastar trip.</li>
+</ul>
+</section>
+<hr>
+<section class="grid">
+<div>
+<h3>Plan the visit</h3><h2>Travel information</h2>
+<table>
+<caption>Chitrakote at a glance</caption>
+<tr><th scope="col">Detail</th><th scope="col">Information</th></tr>
+<tr><td>Location</td><td>Near Jagdalpur, Bastar district</td></tr>
+<tr><td>River</td><td>Indravati</td></tr>
+<tr><td>Nearest town</td><td>Jagdalpur</td></tr>
+<tr><td>Best season</td><td>July to October, after the monsoon</td></tr>
+<tr><td>Known for</td><td>Wide horseshoe-shaped waterfall</td></tr>
+</table>
+</div>
+<div>
+<h3>Before you go</h3><h2>Things to carry</h2>
+<ol><li>Drinking water and light snacks</li><li>Comfortable walking shoes</li><li>Rain cover during monsoon</li><li>Camera with a dry cloth for spray</li></ol>
+<p class="note"><strong>Good to know:</strong> water flow changes with the season.<br>
+<small>Old price boards may show <del>₹20</del> <ins>revised entry charges</ins>; confirm locally. Water is H<sub>2</sub>O, but the spray here feels like weather.</small></p>
+</div>
+</section>
+</main>
+<footer><span>Practical 1 · HTML Fundamentals</span><span>Dikesh Sahu</span></footer>
+</body>
+</html>

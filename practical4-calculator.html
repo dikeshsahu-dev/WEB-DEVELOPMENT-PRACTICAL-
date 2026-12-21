@@ -1,27 +1,140 @@
 <!DOCTYPE html>
-<!-- Practical 4: Interactive Simple Calculator using JavaScript functions, conditions, addEventListener and DOM methods. -->
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Interactive Simple Calculator</title>
-<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eef4ff;color:#172554;line-height:1.65}.wrap{max-width:1080px;margin:auto;padding:28px 20px 48px}header{background:linear-gradient(135deg,#0f2a5c,#147cbd);color:#fff;padding:44px 28px;border-radius:20px;box-shadow:0 12px 30px #0002}h1{margin:0 0 10px;font-size:clamp(30px,5vw,50px);line-height:1.15}h2{color:#0b5f94;margin-top:34px}h3{color:#123c7a}.card{background:#fff;border:1px solid #c7ddf5;border-radius:16px;padding:24px;margin:20px 0;box-shadow:0 6px 18px #0f2a5c14}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.badge{display:inline-block;background:#f7941e;color:#111;padding:5px 12px;border-radius:999px;font-weight:bold}footer{text-align:center;color:#475569;padding:24px}table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid #bfd7f2;padding:12px;text-align:left}th{background:#147cbd;color:#fff}a{color:#0b5f94;font-weight:bold}label{display:block;font-weight:bold;margin:16px 0 6px}input{width:100%;padding:14px;font-size:18px;border:1.5px solid #93b8dd;border-radius:10px}.buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0}button{padding:14px;border:0;border-radius:12px;background:#147cbd;color:#fff;font-size:17px;font-weight:bold;cursor:pointer}button:hover{background:#0b5f94}.clear{background:#64748b}#result{background:#eaf6fd;border:2px dashed #147cbd;border-radius:14px;padding:20px;text-align:center;font-size:26px;font-weight:bold}#history li{margin:6px 0}</style></head>
-<body><main class="wrap"><header><span class="badge">Unit 4 | JavaScript Fundamentals</span><h1>Interactive Simple Calculator</h1><p>Enter two numbers and choose an operation. Separate JavaScript functions perform addition, subtraction, multiplication and division.</p></header>
-<section class="card"><label for="num1">First Number</label><input id="num1" type="number" step="any" placeholder="Example: 25">
-<label for="num2">Second Number</label><input id="num2" type="number" step="any" placeholder="Example: 5">
-<div class="buttons"><button id="addBtn" type="button">+ Addition</button><button id="subBtn" type="button">- Subtraction</button><button id="mulBtn" type="button">x Multiplication</button><button id="divBtn" type="button">/ Division</button><button id="clearBtn" class="clear" type="button">Clear</button></div>
-<div id="result" aria-live="polite">Result will appear here</div></section>
-<section class="card"><h2>How It Works</h2><ul><li>Input values are read using DOM methods.</li><li>Each button click is handled with <strong>addEventListener()</strong>.</li><li>Conditional statements check empty input and prevent division by zero.</li><li>The answer and calculation history are displayed on the webpage.</li></ul>
-<h2>Calculation History</h2><ul id="history"><li>No calculation yet.</li></ul></section>
-<footer>Prepared by Dikesh Sahu | Web Development Practical 4</footer></main>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Calculator | Practical 4</title>
+<style>
+:root{--ink:#151a17;--green:#17624a;--mint:#dff0e4;--paper:#eef1ee;--red:#c8432b;--line:#cbd6cd}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif}
+a{color:inherit}:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+header{max-width:1120px;margin:auto;padding:22px 24px;display:flex;justify-content:space-between;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+main{max-width:1120px;margin:auto;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.kicker{color:var(--green);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:12px}
+h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(52px,7vw,92px);line-height:.95;margin:16px 0}
+.lede{font-size:19px;line-height:1.65;color:#3d4a42}
+.how{border-top:2px solid var(--ink);margin-top:36px}
+.how div{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);line-height:1.6}
+.how b{font-family:Georgia,serif;font-size:28px;color:var(--green)}
+.device{background:var(--ink);color:#fff;padding:clamp(24px,4vw,40px);box-shadow:14px 14px 0 #cfdcd2}
+.device-top{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#a9cbb8;margin-bottom:22px}
+.display{background:var(--mint);color:var(--ink);min-height:132px;padding:22px;display:flex;flex-direction:column;justify-content:center}
+.display small{letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--green)}
+#result{font-family:Georgia,serif;font-size:clamp(40px,6vw,64px);line-height:1.05;margin-top:8px;word-break:break-word}
+#expression{min-height:24px;color:#435149;margin-top:8px}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
+label{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:14px}
+input{font:inherit;font-size:22px;padding:15px;border:1px solid #53645a;background:#202823;color:#fff;border-radius:2px;width:100%}
+input::placeholder{color:#8fa197}
+.ops{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+button{font:inherit;cursor:pointer;border-radius:2px}
+.op{font-size:30px;padding:18px 0;background:#fff;color:var(--ink);border:0}
+.op:hover{background:var(--mint)}
+.op:active{transform:translateY(2px)}
+.op span{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-top:4px;font-weight:700}
+.clear{width:100%;margin-top:14px;padding:15px;background:transparent;color:#fff;border:1px solid #8fa197;font-weight:700}
+.clear:hover{border-color:#fff}
+.history{margin-top:28px;border-top:1px solid #435149;padding-top:18px}
+.history h2{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#a9cbb8}
+.history ul{list-style:none;padding:0;margin:0;line-height:2;color:#d7e0d9}
+.history .empty{color:#8fa197}
+footer{max-width:1120px;margin:auto;padding:24px;font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:860px){main{grid-template-columns:1fr;gap:36px}}
+@media(max-width:520px){.inputs{grid-template-columns:1fr}.ops{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><span>Practical 4 · JavaScript</span><a href="index.html">All practicals</a></header>
+<main>
+<section>
+<p class="kicker">Interactive Simple Calculator</p>
+<h1>Two numbers.<br>Four operations.</h1>
+<p class="lede">A small calculator built the proper way: separate functions for every operation, event listeners on every button, and conditions that catch empty input and division by zero before anything breaks.</p>
+<div class="how">
+<div><b>01</b><p><strong>Enter</strong> any two numbers, including decimals and negatives.</p></div>
+<div><b>02</b><p><strong>Choose</strong> addition, subtraction, multiplication or division.</p></div>
+<div><b>03</b><p><strong>Read</strong> the result on the display and check the history below it.</p></div>
+</div>
+</section>
+<section class="device" aria-label="Calculator">
+<div class="device-top"><span>DK Calculator</span><span>JS · DOM</span></div>
+<div class="display" aria-live="polite"><small>Result</small><div id="result">0</div><div id="expression">Enter two numbers to begin.</div></div>
+<div class="inputs">
+<label>First number<input type="number" id="num1" placeholder="e.g. 25" step="any"></label>
+<label>Second number<input type="number" id="num2" placeholder="e.g. 4" step="any"></label>
+</div>
+<div class="ops">
+<button class="op" id="addBtn" type="button">+<span>Add</span></button>
+<button class="op" id="subtractBtn" type="button">−<span>Subtract</span></button>
+<button class="op" id="multiplyBtn" type="button">×<span>Multiply</span></button>
+<button class="op" id="divideBtn" type="button">÷<span>Divide</span></button>
+</div>
+<button class="clear" id="clearBtn" type="button">Clear calculator</button>
+<div class="history"><h2>Calculation history</h2><ul id="historyList"><li class="empty">No calculations yet.</li></ul></div>
+</section>
+</main>
+<footer><span>Dikesh Sahu</span><span>Separate functions · addEventListener · DOM output</span></footer>
 <script>
-const num1=document.getElementById('num1'),num2=document.getElementById('num2'),result=document.getElementById('result'),history=document.getElementById('history');
-function getNumbers(){if(num1.value===''||num2.value===''){result.textContent='Please enter both numbers.';return null;}return [parseFloat(num1.value),parseFloat(num2.value)];}
-function show(text){result.textContent=text;if(history.firstElementChild&&history.firstElementChild.textContent==='No calculation yet.')history.innerHTML='';const li=document.createElement('li');li.textContent=text;history.prepend(li);}
-function addNumbers(){const n=getNumbers();if(n)show(n[0]+' + '+n[1]+' = '+(n[0]+n[1]));}
-function subtractNumbers(){const n=getNumbers();if(n)show(n[0]+' - '+n[1]+' = '+(n[0]-n[1]));}
-function multiplyNumbers(){const n=getNumbers();if(n)show(n[0]+' x '+n[1]+' = '+(n[0]*n[1]));}
-function divideNumbers(){const n=getNumbers();if(!n)return;if(n[1]===0){result.textContent='Error: Division by zero is not allowed.';}else{show(n[0]+' / '+n[1]+' = '+(n[0]/n[1]));}}
-function clearCalculator(){num1.value='';num2.value='';result.textContent='Result will appear here';history.innerHTML='<li>No calculation yet.</li>';num1.focus();}
-document.getElementById('addBtn').addEventListener('click',addNumbers);
-document.getElementById('subBtn').addEventListener('click',subtractNumbers);
-document.getElementById('mulBtn').addEventListener('click',multiplyNumbers);
-document.getElementById('divBtn').addEventListener('click',divideNumbers);
-document.getElementById('clearBtn').addEventListener('click',clearCalculator);
-</script></body></html>
+// Separate function for each calculation, as required.
+function addNumbers(a, b) { return a + b; }
+function subtractNumbers(a, b) { return a - b; }
+function multiplyNumbers(a, b) { return a * b; }
+function divideNumbers(a, b) { return a / b; }
+
+const resultBox = document.getElementById('result');
+const expressionBox = document.getElementById('expression');
+const historyList = document.getElementById('historyList');
+
+function formatNumber(value) {
+  return Number.isInteger(value) ? String(value) : String(Math.round(value * 1000000) / 1000000);
+}
+
+function calculate(operation, symbol, calculateFunction) {
+  const firstValue = document.getElementById('num1').value;
+  const secondValue = document.getElementById('num2').value;
+
+  // Conditional statement: both fields must contain numbers.
+  if (firstValue === '' || secondValue === '') {
+    resultBox.textContent = 'Error';
+    expressionBox.textContent = 'Please enter both numbers before calculating.';
+    return;
+  }
+
+  const a = Number(firstValue);
+  const b = Number(secondValue);
+
+  // Conditional statement: division by zero is not allowed.
+  if (operation === 'divide' && b === 0) {
+    resultBox.textContent = 'Error';
+    expressionBox.textContent = 'Division by zero is not allowed.';
+    return;
+  }
+
+  const answer = calculateFunction(a, b);
+  const expression = formatNumber(a) + ' ' + symbol + ' ' + formatNumber(b) + ' = ' + formatNumber(answer);
+
+  // Display the result on the webpage using DOM methods.
+  resultBox.textContent = formatNumber(answer);
+  expressionBox.textContent = expression;
+
+  const emptyItem = historyList.querySelector('.empty');
+  if (emptyItem) { emptyItem.remove(); }
+  const item = document.createElement('li');
+  item.textContent = expression;
+  historyList.prepend(item);
+}
+
+// addEventListener() handles every button click.
+document.getElementById('addBtn').addEventListener('click', function () { calculate('add', '+', addNumbers); });
+document.getElementById('subtractBtn').addEventListener('click', function () { calculate('subtract', '−', subtractNumbers); });
+document.getElementById('multiplyBtn').addEventListener('click', function () { calculate('multiply', '×', multiplyNumbers); });
+document.getElementById('divideBtn').addEventListener('click', function () { calculate('divide', '÷', divideNumbers); });
+document.getElementById('clearBtn').addEventListener('click', function () {
+  document.getElementById('num1').value = '';
+  document.getElementById('num2').value = '';
+  resultBox.textContent = '0';
+  expressionBox.textContent = 'Enter two numbers to begin.';
+  historyList.innerHTML = '<li class="empty">No calculations yet.</li>';
+});
+</script>
+</body>
+</html>
